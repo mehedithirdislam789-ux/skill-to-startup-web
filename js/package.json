@@ -1,0 +1,49 @@
+
+{
+  "name": "skill-to-startup-desktop",
+  "version": "1.0.0",
+  "description": "Skill to Startup educational desktop application",
+  "private": true,
+  "main": "electron/main.cjs",
+  "scripts": {
+    "desktop": "electron .",
+    "package:portable": "electron-builder --win portable",
+    "package:installer": "electron-builder --win nsis",
+    "package:win": "electron-builder --win portable nsis"
+  },
+  "devDependencies": {
+    "electron": "^38.0.0",
+    "electron-builder": "^26.0.0"
+  },
+  "build": {
+    "appId": "com.skilltostartup.desktop",
+    "productName": "Skill to Startup",
+    "directories": {
+      "output": "dist"
+    },
+    "files": [
+      "index.html",
+      "business.html",
+      "technology.html",
+      "communication.html",
+      "about.html",
+      "contact.html",
+      "css/**/*",
+      "js/**/*",
+      "images/**/*",
+      "electron/**/*",
+      "package.json"
+    ],
+    "win": {
+      "target": [
+        "portable",
+        "nsis"
+      ],
+      "artifactName": "${productName}-${version}-${arch}-${target}.${ext}"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true
+    }
+  }
+}
